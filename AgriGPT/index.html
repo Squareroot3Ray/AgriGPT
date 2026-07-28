@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#102b24" />
+    <title>栖田 · 智慧农业数字孪生平台</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" id="brandHome" href="#overview" aria-label="栖田主页">
+          <span class="brand-mark"><i></i><i></i><i></i></span>
+          <span>栖田 <em>QITIAN</em></span>
+        </a>
+
+        <div class="farm-select" id="farmSelect" role="button" tabindex="0" aria-label="切换农场">
+          <span class="farm-avatar">Q</span>
+          <div><strong>青屿示范农场</strong><small>江苏 · 盐城</small></div>
+          <button class="icon-button" aria-label="切换农场">⌄</button>
+        </div>
+
+        <nav class="main-nav" aria-label="主导航">
+          <a class="active" href="#overview" data-view="overview"><span>◫</span>总览</a>
+          <a href="#aiworkbench" data-view="aiworkbench"><span>✦</span>AI 农场管家</a>
+          <a href="#twin" data-view="twin"><span>◌</span>数字孪生</a>
+          <a href="#crops" data-view="crops"><span>♧</span>作物与地块</a>
+          <a href="#automation" data-view="automation"><span>⌁</span>自动化中心</a>
+          <a href="#insights" data-view="insights"><span>◈</span>数据洞察</a>
+        </nav>
+
+        <div class="nav-label">管理</div>
+        <nav class="main-nav secondary">
+          <a href="#assets" data-view="assets"><span>▦</span>资产与模型</a>
+          <a href="#team" data-view="team"><span>◎</span>团队协同</a>
+          <a href="#settings" data-view="settings"><span>⚙</span>平台设置</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="live-card">
+            <span class="live-dot"></span>
+            <div><strong>数据智能引擎在线</strong><small id="tickRate">1,248 个实时变量</small></div>
+          </div>
+          <div class="profile"><span>林</span><div><strong>林牧然</strong><small>农场主</small></div><button class="icon-button" id="profileMenu" aria-label="打开个人菜单">•••</button></div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="crumb">运营驾驶舱 / 06月24日，星期三</p>
+            <h1 id="pageTitle">早上好，林牧然 <span>✦</span></h1>
+          </div>
+          <div class="header-actions">
+            <button class="quiet-button" id="simulationToggle"><span class="pulse-dot"></span><b>智能分析运行中</b><i>⌄</i></button>
+            <button class="round-button notification" id="notificationToggle" aria-label="通知">♢<em>3</em></button>
+            <button class="round-button" id="helpToggle" aria-label="帮助">?</button>
+          </div>
+        </header>
+
+        <div id="overviewContent">
+        <section class="weather-strip">
+          <div class="weather-main"><span class="weather-icon" id="weatherIcon">☀</span><div><strong id="airTemp">24°</strong><small id="weatherText">晴朗 · 东南风 3 级</small></div></div>
+          <div class="weather-data"><span>空气湿度 <b id="airHumidity">63%</b></span><span>降水概率 <b id="rainChance">8%</b></span><span>日照时长 <b id="sunHours">10.6 h</b></span></div>
+          <div class="weather-note"><span class="mini-sun">☀</span> <span id="weatherAdvice">适宜灌溉与田间作业</span> <button id="forecastButton">查看预报 →</button></div>
+        </section>
+
+        <section class="metric-grid" aria-label="农场核心指标">
+          <article class="metric-card accent-green"><div class="metric-label">全场健康度 <button class="hint">i</button></div><div class="metric-value"><strong id="healthScore">91.4</strong><span>/ 100</span></div><div class="metric-footer"><span class="up" id="healthTrend">↑ 2.6%</span><small>较昨日</small><div class="mini-chart health-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></article>
+          <article class="metric-card"><div class="metric-label">预计产量 <button class="hint">i</button></div><div class="metric-value"><strong id="yieldValue">2,860</strong><span>吨</span></div><div class="metric-footer"><span class="up" id="yieldTrend">↑ 8.2%</span><small>较上季预测</small><div class="mini-chart yield-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></article>
+          <article class="metric-card"><div class="metric-label">灌溉效率 <button class="hint">i</button></div><div class="metric-value"><strong id="irrigationValue">87.6</strong><span>%</span></div><div class="metric-footer"><span class="up" id="irrigationTrend">↑ 4.1%</span><small>较基准模型</small><div class="mini-chart irrigation-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></article>
+          <article class="metric-card"><div class="metric-label">碳汇估算 <button class="hint">i</button></div><div class="metric-value"><strong id="carbonValue">184.3</strong><span>tCO₂e</span></div><div class="metric-footer"><span class="up" id="carbonTrend">↑ 12.5%</span><small>本生长季</small><div class="mini-chart carbon-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></article>
+        </section>
+
+        <section class="ops-grid" aria-label="生产运营工作台">
+          <article class="ops-card production-card">
+            <div class="ops-head"><div><p class="eyebrow">今日生产编排</p><h2 id="workOrderCount">3 项待执行作业</h2></div><button class="text-button" id="openWorkOrders">进入作业中心 →</button></div>
+            <div class="workline"><span class="time">15:10</span><span class="work-dot high"></span><div><strong>B01 精准补灌</strong><small>负责人：林牧然 · 预计耗水 8.4 m³</small></div><b class="priority high">高优先级</b></div>
+            <div class="workline"><span class="time">16:30</span><span class="work-dot"></span><div><strong>A03 水肥策略复核</strong><small>依据天气预测调整作业窗口</small></div><b class="priority">待确认</b></div>
+            <div class="workline"><span class="time">18:00</span><span class="work-dot soft"></span><div><strong>生成日终生产简报</strong><small>汇总效率、预警与成本变化</small></div><b class="priority soft">计划中</b></div>
+          </article>
+          <article class="ops-card quality-card">
+            <div class="ops-head"><div><p class="eyebrow">数据治理</p><h2 id="dataQualityTitle">数据质量 98.6%</h2></div><button class="icon-button" id="viewDataQuality" aria-label="查看数据质量">⋯</button></div>
+            <div class="quality-ring"><svg viewBox="0 0 42 42"><circle class="ring-bg" cx="21" cy="21" r="16"/><circle class="ring-fill" cx="21" cy="21" r="16"/></svg><strong id="dataQualityValue">98.6</strong></div>
+            <div class="quality-meta"><span><i></i> 分析数据完整</span><small id="dataQualityTime">上次更新：刚刚</small></div>
+          </article>
+          <article class="ops-card decision-card">
+            <div class="ops-head"><div><p class="eyebrow">经营决策队列</p><h2 id="decisionCount">2 项待你确认</h2></div><button class="text-button" id="openDecisions">查看建议 →</button></div>
+            <div class="decision-score"><span>预期节水</span><strong><span id="waterSavedValue">14.2</span> <small>m³</small></strong><em>本周</em></div>
+            <p id="decisionText">优先执行 B01 补灌策略，并将 A03 常规补水延后至降雨窗口结束后。</p>
+          </article>
+        </section>
+
+        <section class="workspace-grid">
+          <article class="panel field-panel" id="twin">
+            <div class="panel-head"><div><p class="eyebrow">数字孪生 · 实时态势</p><h2>农场运行地图</h2></div><div class="map-toolbar"><div class="view-switch" aria-label="切换地图视角"><button class="active" data-map-view="top">俯视</button><button data-map-view="3d">3D</button></div><div class="segment-control"><button class="active" data-map="health">健康度</button><button data-map="water">水分</button><button data-map="growth">长势</button></div></div></div>
+            <div class="field-map" id="fieldMap" data-view-mode="top">
+              <div class="sf-workbench" aria-label="智慧农场航测工作台">
+                <div class="sf-toolbar">
+                  <div class="sf-project"><small>QINGYU FARM / RGB ORTHOMOSAIC</small><strong>青屿示范农场 · 生产一区</strong></div>
+                  <div class="sf-tabs"><button class="active" data-sf-tab="archive">地块档案</button><button data-sf-tab="growth">长势分析</button><button data-sf-tab="plan">作业规划</button></div>
+                  <div class="sf-time">2026-06-26 12:40</div>
+                </div>
+                <div class="sf-map-canvas">
+                  <div class="sf-imagery">
+                    <span class="sf-treebelt belt-a"></span><span class="sf-treebelt belt-b"></span><span class="sf-treebelt belt-c"></span>
+                    <span class="sf-road road-a"></span><span class="sf-road road-b"></span><span class="sf-road road-c"></span>
+                    <span class="sf-waterline water-a"></span><span class="sf-waterline water-b"></span>
+                    <span class="sf-farmhouse house-a"></span><span class="sf-farmhouse house-b"></span>
+                  </div>
+                  <svg class="sf-parcel-layer" viewBox="0 0 1000 650" role="img" aria-label="农田航测识别图层">
+                    <defs>
+                      <linearGradient id="sfNdviGood" x1="0" x2="1"><stop offset="0" stop-color="#8be06e"/><stop offset=".52" stop-color="#f0d84a"/><stop offset="1" stop-color="#e95a37"/></linearGradient>
+                      <linearGradient id="sfNdviCool" x1="0" x2="1"><stop offset="0" stop-color="#1e78d7"/><stop offset=".48" stop-color="#70d392"/><stop offset="1" stop-color="#e0b24a"/></linearGradient>
+                      <pattern id="sfCropRows" width="30" height="22" patternUnits="userSpaceOnUse"><rect width="30" height="22" fill="rgba(74,132,67,.22)"/><path d="M0 6H30M0 17H30" stroke="rgba(229,255,196,.48)" stroke-width="2"/></pattern>
+                    </defs>
+                    <path class="sf-farm-boundary" d="M64 88 C178 39 319 50 466 72 C611 94 780 54 910 120 C980 195 951 351 896 500 C731 604 511 621 312 578 C142 542 36 426 48 259 C51 187 23 122 64 88Z"/>
+                    <path class="sf-route-line" d="M88 178 C225 137 381 152 506 166 C661 183 760 136 904 168 M93 245 C251 203 413 212 566 229 C696 242 801 214 919 246 M78 350 C213 311 374 309 522 324 C678 341 798 301 929 326 M111 458 C265 421 417 419 570 438 C689 453 798 429 883 414"/>
+                    <g class="sf-parcel" data-parcel="A01"><path class="sf-parcel-fill" d="M91 138 L334 107 L356 273 L72 304 Z"/><path class="sf-parcel-line" d="M91 138 L334 107 L356 273 L72 304 Z"/><text x="142" y="174">A01</text></g>
+                    <g class="sf-parcel" data-parcel="A02"><path class="sf-parcel-fill" d="M371 103 L542 121 L522 283 L347 267 Z"/><path class="sf-parcel-line" d="M371 103 L542 121 L522 283 L347 267 Z"/><text x="398" y="154">A02</text></g>
+                    <g class="sf-parcel" data-parcel="A03"><path class="sf-parcel-fill" d="M579 112 L858 91 L925 270 L538 292 Z"/><path class="sf-parcel-line" d="M579 112 L858 91 L925 270 L538 292 Z"/><text x="626" y="150">A03</text></g>
+                    <g class="sf-parcel" data-parcel="B01"><path class="sf-parcel-fill" d="M125 344 L369 309 L414 514 L94 549 Z"/><path class="sf-parcel-line" d="M125 344 L369 309 L414 514 L94 549 Z"/><text x="171" y="390">B01</text></g>
+                    <g class="sf-parcel" data-parcel="B02"><path class="sf-parcel-fill" d="M447 343 L650 356 L620 553 L392 522 Z"/><path class="sf-parcel-line" d="M447 343 L650 356 L620 553 L392 522 Z"/><text x="482" y="394">B02</text></g>
+                    <g class="sf-parcel" data-parcel="C01"><path class="sf-parcel-fill" d="M694 341 L892 309 L922 501 L650 556 Z"/><path class="sf-parcel-line" d="M694 341 L892 309 L922 501 L650 556 Z"/><text x="728" y="389">C01</text></g>
+                    <g class="sf-ai-marks"><circle cx="163" cy="230" r="7"/><circle cx="461" cy="194" r="7"/><circle cx="805" cy="188" r="7"/><circle cx="303" cy="444" r="7"/><circle cx="551" cy="445" r="7"/><circle cx="801" cy="418" r="7"/></g>
+                  </svg>
+                  <div class="sf-map-tools"><button>⌖</button><button>+</button><button>−</button><button>3D</button></div>
+                  <div class="sf-scale-bar"><i></i><span>600m</span></div>
+                  <div class="sf-legend-panel"><span><i class="rgb"></i>RGB</span><span><i class="ndvi"></i>NDVI</span><span><i class="route"></i>航线</span><span><i class="risk"></i>异常斑块</span></div>
+                  <div class="sf-layer-card"><strong>图层</strong><button class="active">RGB 正射</button><button>NDVI</button><button>高程</button><button>处方图</button></div>
+                </div>
+                <aside class="sf-info-card">
+                  <div class="sf-info-title"><small>Field analysis</small><strong id="sfPanelTitle">B01 阳光玫瑰</strong></div>
+                  <div class="sf-info-grid"><span>地块面积</span><b id="sfPanelArea">18.4 亩</b><span>作物类型</span><b id="sfPanelCrop">阳光玫瑰</b><span>长势指数</span><b id="sfPanelGrowth">82.5</b><span>根区水分</span><b id="sfPanelMoisture">21.7%</b></div>
+                  <div class="sf-health-meter"><i id="sfPanelBar"></i></div>
+                  <p id="sfPanelStatus">AI 已识别边界与作物长势，建议关注根区水分。</p>
+                  <button data-sf-action="generate-advice">生成作业建议</button>
+                </aside>
+                <div class="sf-bottom-strip"><button>6/12</button><button>6/16</button><button>6/20</button><button class="active">今天</button></div>
+              </div>
+            </div>
+            <div class="map-summary"><span><i class="status-dot"></i> 18 个地块运行稳定</span><span><i class="status-dot amber"></i> 2 个地块建议关注</span><button id="focusAlert">定位风险地块 →</button></div>
+          </article>
+
+          <article class="panel ai-panel">
+            <div class="panel-head"><div class="ai-title"><span class="ai-orb">✦</span><div><p class="eyebrow">农业决策智能体</p><h2>栖田 AI <span class="online-tag" id="aiStatus">检测中</span></h2></div></div><button class="icon-button" id="aiMenuButton" aria-label="打开 AI 功能菜单">•••</button></div>
+            <div class="ai-intro"><div class="ai-orb large">✦</div><div><p id="aiGreeting">我已完成今日 06:00 的全场巡检。</p><strong id="aiSuggestion">B01 地块的根区水分正在接近预警线，建议在 15:30 前执行精准补灌。</strong></div></div>
+            <div class="action-list" id="actionList">
+              <button class="ai-action" data-command="irrigate"><span class="action-icon water">≈</span><div><strong>执行 B01 精准补灌</strong><small>预计耗水 8.4 m³ · 节水 31%</small></div><i>→</i></button>
+              <button class="ai-action" data-command="report"><span class="action-icon report">⌁</span><div><strong>生成今日巡田简报</strong><small>汇总作物、气象与风险变化</small></div><i>→</i></button>
+              <button class="ai-action" data-command="plan"><span class="action-icon plan">◇</span><div><strong>优化未来 7 天水肥计划</strong><small>基于天气与作物需水模型</small></div><i>→</i></button>
+            </div>
+            <button class="open-ai-workspace" id="openAiWorkspace">进入 AI 农场管家 <span>↗</span></button>
+            <div class="ai-conversation" id="aiConversation" aria-live="polite"><div class="message ai-message">可以直接问我：“哪块田需要关注？” 或 “帮我节约用水”。</div></div>
+            <form class="ai-input" id="aiForm"><input id="aiInput" autocomplete="off" placeholder="向栖田 AI 描述你的任务…" /><button type="submit" aria-label="发送">↑</button></form>
+          </article>
+        </section>
+
+        <section class="bottom-grid">
+          <article class="panel trend-panel"><div class="panel-head"><div><p class="eyebrow">生长势态</p><h2>关键地块长势趋势</h2></div><button class="select-button" id="periodToggle">近 30 天 <i>⌄</i></button></div><div class="trend-meta"><span><i></i> 作物活力指数</span><b id="vigorStatus">整体稳步向好 <em>↑ 6.8%</em></b></div><div class="chart-wrap"><svg viewBox="0 0 620 180" preserveAspectRatio="none" aria-label="作物活力趋势图"><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#57a874" stop-opacity=".28"/><stop offset="100%" stop-color="#57a874" stop-opacity="0"/></linearGradient></defs><line x1="0" y1="22" x2="620" y2="22"/><line x1="0" y1="76" x2="620" y2="76"/><line x1="0" y1="130" x2="620" y2="130"/><path class="area" d="M0,137 C42,128 44,146 80,124 S126,106 154,116 S194,126 216,97 S260,78 286,91 S332,92 355,76 S393,58 420,68 S463,75 487,51 S535,42 558,46 S593,25 620,34 L620,180 L0,180 Z"/><path class="line" d="M0,137 C42,128 44,146 80,124 S126,106 154,116 S194,126 216,97 S260,78 286,91 S332,92 355,76 S393,58 420,68 S463,75 487,51 S535,42 558,46 S593,25 620,34"/><circle cx="620" cy="34" r="5"/></svg><div class="axis"><span>05/26</span><span>06/01</span><span>06/07</span><span>06/13</span><span>06/19</span><span>今天</span></div></div></article>
+          <article class="panel alert-panel"><div class="panel-head"><div><p class="eyebrow">需要你留意</p><h2>智能预警</h2></div><button class="text-button" id="viewAlerts">查看全部</button></div><div class="alerts" id="alertList"><div class="alert-item high"><span class="alert-icon">!</span><div><strong>B01 根区水分偏低</strong><small>18 分钟前 · 栖田 AI 建议补灌</small></div><button aria-label="关闭">×</button></div><div class="alert-item medium"><span class="alert-icon">⌁</span><div><strong>明日午后有短时阵雨</strong><small>气象模型置信度 82%</small></div><button aria-label="关闭">×</button></div><div class="alert-item soft"><span class="alert-icon">✓</span><div><strong>A03 滴灌策略已优化</strong><small>预计本周节水 14.2 m³</small></div><button aria-label="关闭">×</button></div></div></article>
+        </section>
+        </div>
+        <section class="feature-panel" id="featurePanel" hidden aria-live="polite"></section>
+      </main>
+    </div>
+    <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+    <aside class="utility-sheet" id="utilitySheet" aria-hidden="true"><button class="sheet-close" id="sheetClose" aria-label="关闭">×</button><div id="sheetContent"></div></aside>
+    <div class="toast" id="toast" role="status"><span>✓</span><div><strong id="toastTitle">任务已进入智能分析队列</strong><small id="toastDetail">正在计算最优执行策略</small></div></div>
+    <script src="app.js"></script>
+  </body>
+</html>
